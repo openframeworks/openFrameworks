@@ -41,6 +41,10 @@ endif()
 set(OF_PLATFORM_COMPILE_OPTIONS -Wall -Werror=return-type)
 set(OF_PLATFORM_LINK_OPTIONS "-Wl,-rpath=./libs:./bin/libs:./" -Wl,--as-needed -Wl,--gc-sections)
 
+# Keep bundled libpng private: GTK's system PNG loader must use its own copy.
+# Exporting these symbols can interpose incompatible libpng implementations (#8693).
+list(APPEND OF_PLATFORM_LINK_OPTIONS "LINKER:--exclude-libs,libpng16.a")
+
 if(OF_PLATFORM STREQUAL "linux/aarch64")
 	list(APPEND OF_PLATFORM_COMPILE_OPTIONS
 		-march=armv8-a -mcpu=cortex-a72 -mtune=cortex-a72 -fPIC -ftree-vectorize -Wno-psabi -pipe)
