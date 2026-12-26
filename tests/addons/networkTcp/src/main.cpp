@@ -20,6 +20,35 @@ public:
 		return false;
 	}
 
+	void testNoDelay() {
+		for (bool enabled : { false, true }) {
+			ofxTCPSettings serverSettings(0);
+			ofxTCPSettings clientSettings("127.0.0.1", 0);
+			if (enabled) {
+				serverSettings.noDelay = true;
+				clientSettings.noDelay = true;
+			}
+
+			ofxTCPManager listener;
+			ofxTCPManager client;
+			ofxTCPManager accepted;
+			InetAddr address;
+			ofxTest(listener.Create(serverSettings.noDelay), "create listener");
+			ofxTest(listener.Bind(0), "bind to an available port");
+			ofxTest(listener.GetInetAddr(&address), "get listening port");
+			ofxTest(listener.Listen(1), "listen");
+			ofxTest(client.Create(clientSettings.noDelay), "create client");
+			bool connected = client.Connect("127.0.0.1", address.GetPort());
+			ofxTest(connected, "connect");
+			if (!connected) {
+				return;
+			}
+			ofxTest(listener.Accept(accepted), "accept");
+			ofxTestEq(client.IsNoDelayEnabled(), enabled, "client TCP_NODELAY");
+			ofxTestEq(accepted.IsNoDelayEnabled(), enabled, "accepted TCP_NODELAY");
+		}
+	}
+
 	void testNonBlocking(int timeout = 0){
 		ofLogNotice() << "---------------------------------------";
 		ofLogNotice() << "testNonBlocking";
@@ -280,6 +309,7 @@ public:
 	}
 
 	void run(){
+		testNoDelay();
 		testNonBlocking();
 		testBlocking();
 		//disconnectionAutoDetection();

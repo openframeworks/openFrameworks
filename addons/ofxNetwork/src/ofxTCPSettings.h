@@ -15,6 +15,9 @@ public:
 	bool blocking = false;
 	bool reuse = false;
 
+	// Disable Nagle's algorithm on outgoing and accepted connections.
+	bool noDelay = false;
+
 	std::string messageDelimiter = "[/TCP]";
 
 };

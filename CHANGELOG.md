@@ -37,6 +37,7 @@ CORE
 - ofURLFileLoader: progress events and example; OpenSSL 3 / 4 certificate checks; listener removed in `stop()` ([#8507](https://github.com/openframeworks/openFrameworks/pull/8507)) ([#8537](https://github.com/openframeworks/openFrameworks/pull/8537)) ([#8535](https://github.com/openframeworks/openFrameworks/pull/8535)) ([#8491](https://github.com/openframeworks/openFrameworks/pull/8491)) ([#8501](https://github.com/openframeworks/openFrameworks/pull/8501))
 
 ### addons
+- ofxNetwork: opt into TCP_NODELAY on client and server connections with `ofxTCPSettings::noDelay`
 - ofxSvg rewritten without libtinysvg and libxml2 ([#8266](https://github.com/openframeworks/openFrameworks/pull/8266)) ([#8500](https://github.com/openframeworks/openFrameworks/pull/8500)) ([#8538](https://github.com/openframeworks/openFrameworks/pull/8538)) ([#8539](https://github.com/openframeworks/openFrameworks/pull/8539))
 - ofxOpenCv supports OpenCV 5 (OpenCV 4 still works) ([#8563](https://github.com/openframeworks/openFrameworks/pull/8563))
 - ofxAssimp: FBX pivots for Mixamo models, option to apply mesh transforms ([#8449](https://github.com/openframeworks/openFrameworks/pull/8449)) ([#8461](https://github.com/openframeworks/openFrameworks/pull/8461))

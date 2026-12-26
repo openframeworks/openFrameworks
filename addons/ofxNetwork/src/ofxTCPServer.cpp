@@ -35,7 +35,7 @@ bool ofxTCPServer::setup(int _port, bool blocking){
 
 //--------------------------
 bool ofxTCPServer::setup(const ofxTCPSettings &settings){
-	if( !TCPServer.Create() ){
+	if( !TCPServer.Create(settings.noDelay) ){
 		ofLogError("ofxTCPServer") << "setup(): couldn't create server";
 		return false;
 	}
