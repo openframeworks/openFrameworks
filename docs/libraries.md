@@ -95,14 +95,14 @@ Modern, powerful open source C++ class libraries and frameworks for building net
 
 PortAudio is a free, cross-platform, open-source, audio I/O library.
 
-[QuickTime](http://developer.apple.com/quicktime/)
+[QuickTime](https://developer.apple.com/library/archive/documentation/QuickTime/RM/Fundamentals/QTOverview/QTOverview_Document/QuickTimeOverview.html)
 -----------
 * Video
 * Apple Copyright
 
 QuickTime and the QTKit framework provide powerful services for manipulating time-based media, allowing you to add audio and video playback, capture, and encoding capabilities to your application.
 
-[rtAudio](http://www.music.mcgill.ca/~gary/rtaudio/)
+[rtAudio](https://caml.music.mcgill.ca/~gary/rtaudio/)
 ---------
 * Audio
 * MIT
