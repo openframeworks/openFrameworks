@@ -3,6 +3,10 @@
 #include "ofxNetworkUtils.h"
 #include "ofUtils.h"
 
+#ifndef TARGET_WIN32
+	#include <netinet/tcp.h>
+#endif
+
 //--------------------------------------------------------------------------------
 bool ofxTCPManager::m_bWinsockInit= false;
 
@@ -120,10 +124,36 @@ bool ofxTCPManager::CheckIsConnected(){
 }
 
 //--------------------------------------------------------------------------------
-bool ofxTCPManager::Create()
+bool ofxTCPManager::IsNoDelayEnabled() const {
+	int enabled = 0;
+	socklen_t size = sizeof(enabled);
+	if (getsockopt(m_hSocket, IPPROTO_TCP, TCP_NODELAY,
+			reinterpret_cast<char *>(&enabled), &size) < 0) {
+		ofxNetworkLogLastError();
+		return false;
+	}
+	return enabled != 0;
+}
+
+bool ofxTCPManager::enableNoDelay() {
+	int enabled = 1;
+	if (setsockopt(m_hSocket, IPPROTO_TCP, TCP_NODELAY,
+			reinterpret_cast<const char *>(&enabled), sizeof(enabled)) < 0) {
+		ofxNetworkLogLastError();
+		return false;
+	}
+	return true;
+}
+
+bool ofxTCPManager::Create() {
+	return Create(false);
+}
+
+bool ofxTCPManager::Create(bool noDelay)
 {
 	if (m_hSocket != INVALID_SOCKET) return(false);
 	m_closing = false;
+	this->noDelay = noDelay;
 
 	m_hSocket = socket( AF_INET, SOCK_STREAM, IPPROTO_IP);
 
@@ -198,6 +228,10 @@ bool ofxTCPManager::Accept(ofxTCPManager& sConnect)
   sConnect.m_hSocket = accept(m_hSocket, (sockaddr*)&addr, &iSize);
   bool ret = (sConnect.m_hSocket != INVALID_SOCKET);
   if(!ret && !m_closing) ofxNetworkLogLastError();
+  if (ret && noDelay && !sConnect.enableNoDelay()) {
+	  sConnect.Close();
+	  return false;
+  }
   return ret;
 }
 
@@ -249,7 +283,7 @@ bool ofxTCPManager::Connect(const char *pAddrStr, unsigned short usPort)
 		SetNonBlocking(wasBlocking);
 	}
     
-	return ret>=0;
+	return ret >= 0 && (!noDelay || enableNoDelay());
 }
 
 //--------------------------------------------------------------------------------

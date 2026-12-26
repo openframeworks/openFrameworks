@@ -174,6 +174,8 @@ public:
 
 	bool Close();
 	bool Create();
+	bool Create(bool noDelay);
+	bool IsNoDelayEnabled() const;
 	bool Listen(int iMaxConnections);
 	bool Connect(const char *pAddrStr, unsigned short usPort);
 	bool Bind(unsigned short usPort, bool bReuse = false);
@@ -233,4 +235,6 @@ private:
   bool nonBlocking;
   static bool m_bWinsockInit;
   bool m_closing;
+	bool noDelay = false;
+	bool enableNoDelay();
 };

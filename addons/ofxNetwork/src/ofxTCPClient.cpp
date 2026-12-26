@@ -44,7 +44,7 @@ bool ofxTCPClient::setup(string ip, int _port, bool blocking){
 //--------------------------
 bool ofxTCPClient::setup(const ofxTCPSettings & settings){
 
-	if( !TCPClient.Create() ){
+	if( !TCPClient.Create(settings.noDelay) ){
 		ofLogError("ofxTCPClient") << "setup(): couldn't create client";
 		return false;
 	}else if( !TCPClient.Connect((char *)settings.address.c_str(), settings.port) ){
