@@ -30,7 +30,7 @@ EXCLUDE_PATHS_GREP =  grep -v "/tvos-arm64" | \
 											grep -v "/watchos-arm64_32_armv7k" | \
 											grep -v "/watchos-arm64_i386-simulator" | \
 											grep -v "/openssl.xcframework/" | \
-											grep -v "/\.[^\.]"
+											grep -v "/\.[^./]"
 
 # construct the full paths of the core's platform specific static libs
 # Prefer lib/linux/<arch>; fall back to pre-0.13 lib/linux64 (and friends).
@@ -38,7 +38,7 @@ OF_CORE_THIRDPARTY_LIB_ROOTS = $(filter-out $(OF_LIBS_PATH)/openFrameworks $(OF_
 ALL_OF_CORE_LIBS_PLATFORM_LIB_PATHS = $(foreach lib_root,$(OF_CORE_THIRDPARTY_LIB_ROOTS),$(call find_platform_lib_path,$(lib_root)))
 
 # create a list of all core platform libraries
-# grep -v "/\.[^\.]" will exclude all .hidden folders and files
+# grep -v "/\.[^./]" will exclude all .hidden folders and files
 ifneq ($(strip $(ALL_OF_CORE_LIBS_PLATFORM_LIB_PATHS)),)
 ALL_OF_CORE_LIBS_PATHS = $(shell $(FIND) $(ALL_OF_CORE_LIBS_PLATFORM_LIB_PATHS) -type d -not -path "*/openFrameworksCompiled/*" 2> /dev/null | $(EXCLUDE_PATHS_GREP))
 else
@@ -53,7 +53,7 @@ $(foreach v, $(ALL_OF_CORE_LIBS_PATHS),$(info $(v)))
 endif
 
 # create a list of all core lib directories that have libsorder.make
-# grep -v "/\.[^\.]" will exclude all .hidden folders and files
+# grep -v "/\.[^./]" will exclude all .hidden folders and files
 ifneq ($(strip $(ALL_OF_CORE_LIBS_PLATFORM_LIB_PATHS)),)
 ALL_OF_CORE_LIBSORDER_MAKE_FILES = $(shell $(FIND) $(ALL_OF_CORE_LIBS_PLATFORM_LIB_PATHS) -name libsorder.make -not -path "*/openFrameworksCompiled/*" 2> /dev/null | $(EXCLUDE_PATHS_GREP))
 else
@@ -67,7 +67,7 @@ OF_CORE_LIBS_WITHOUT_ORDER = $(filter-out $(OF_CORE_LIBS_WITH_ORDER),$(ALL_OF_CO
 # create a list of all static libs in the core lib dir, using only
 # the static libs that don't need order
 # 2> /dev/null consumes file not found errors from find searches
-# grep -v "/\.[^\.]" will exclude all .hidden folders and files
+# grep -v "/\.[^./]" will exclude all .hidden folders and files
 # TODO: create a varaible for core specific static lib suffix
 ifneq ($(strip $(OF_CORE_LIBS_WITHOUT_ORDER)),)
 OF_CORE_LIBS_PLATFORM_LIBS_STATICS = $(shell $(FIND) $(OF_CORE_LIBS_WITHOUT_ORDER) -name *.a -o -name *.bc 2> /dev/null  | $(EXCLUDE_PATHS_GREP))
@@ -95,15 +95,15 @@ ifdef MAKEFILE_DEBUG
 	$(foreach v, $(OF_CORE_LIBS_PLATFORM_LIBS_STATICS),$(info $(v)))
 endif
 
-# grep -v "/\.[^\.]" will exclude all .hidden folders and files
+# grep -v "/\.[^./]" will exclude all .hidden folders and files
 ifeq ($(PLATFORM_OS),Linux)
 	ifneq ($(strip $(ALL_OF_CORE_LIBS_PLATFORM_LIB_PATHS)),)
-		ALL_OF_CORE_THIRDPARTY_SHARED_LIBS := $(shell $(FIND) $(ALL_OF_CORE_LIBS_PLATFORM_LIB_PATHS) -name '*.so' -o -name '*.so.*' 2> /dev/null | grep -v "/\.[^\.]")
+		ALL_OF_CORE_THIRDPARTY_SHARED_LIBS := $(shell $(FIND) $(ALL_OF_CORE_LIBS_PLATFORM_LIB_PATHS) -name '*.so' -o -name '*.so.*' 2> /dev/null | grep -v "/\.[^./]")
 	endif
 else
 	ifeq ($(PLATFORM_OS),Darwin)
 		ifneq ($(strip $(ALL_OF_CORE_LIBS_PLATFORM_LIB_PATHS)),)
-			ALL_OF_CORE_THIRDPARTY_SHARED_LIBS := $(shell $(FIND) $(ALL_OF_CORE_LIBS_PLATFORM_LIB_PATHS) -name '*.dylib' 2> /dev/null | grep -v "/\.[^\.]")
+			ALL_OF_CORE_THIRDPARTY_SHARED_LIBS := $(shell $(FIND) $(ALL_OF_CORE_LIBS_PLATFORM_LIB_PATHS) -name '*.dylib' 2> /dev/null | grep -v "/\.[^./]")
 		endif
 	endif
 endif
@@ -320,7 +320,7 @@ ALL_OF_PROJECT_SOURCE_PATHS = $(shell $(FIND) $(PROJECT_ROOT)/src \
 															-not -path "*/\.*")
 ifneq ($(PROJECT_EXTERNAL_SOURCE_PATHS),)
 	ALL_OF_PROJECT_SOURCE_PATHS += $(PROJECT_EXTERNAL_SOURCE_PATHS)
-	ALL_OF_PROJECT_SOURCE_PATHS += $(shell $(FIND) $(PROJECT_EXTERNAL_SOURCE_PATHS) -mindepth 1 -type d | grep -v "/\.[^\.]")
+	ALL_OF_PROJECT_SOURCE_PATHS += $(shell $(FIND) $(PROJECT_EXTERNAL_SOURCE_PATHS) -mindepth 1 -type d | grep -v "/\.[^./]")
 endif
 
 # be included as locations for header searches via
@@ -335,8 +335,8 @@ ifdef MAKEFILE_DEBUG
 endif
 
 # find all sources inside the project's source directory (recursively)
-# grep -v "/\.[^\.]" will exclude all .hidden folders and files
-OF_PROJECT_SOURCE_FILES = $(shell $(FIND) $(OF_PROJECT_SOURCE_PATHS) -maxdepth 1 -name "*.mm" -or -name "*.m" -or -name "*.cpp" -or -name "*.c" -or -name "*.cc" -or -name "*.cxx" -or -name "*.S" | grep -v "/\.[^\.]")
+# grep -v "/\.[^./]" will exclude all .hidden folders and files
+OF_PROJECT_SOURCE_FILES = $(shell $(FIND) $(OF_PROJECT_SOURCE_PATHS) -maxdepth 1 -name "*.mm" -or -name "*.m" -or -name "*.cpp" -or -name "*.c" -or -name "*.cc" -or -name "*.cxx" -or -name "*.S" | grep -v "/\.[^./]")
 
 ################################################################################
 # PROJECT HEADER INCLUDES (-I ...)
