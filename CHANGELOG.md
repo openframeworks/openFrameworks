@@ -79,6 +79,7 @@ PLATFORM/IDE SPECIFIC
 - project generator: `ADDON_DATA` folders, Xcode paths with spaces, missing addons kept; `-t vscode` adds VS Code alongside the other platforms ([#8612](https://github.com/openframeworks/openFrameworks/pull/8612)) ([#8628](https://github.com/openframeworks/openFrameworks/pull/8628))
 - ccache by default for Linux builds when it is installed, and in the Linux, Android and iOS / tvOS CMake toolchains ([#8620](https://github.com/openframeworks/openFrameworks/pull/8620)) ([#8625](https://github.com/openframeworks/openFrameworks/pull/8625)) ([#8627](https://github.com/openframeworks/openFrameworks/pull/8627))
 - `#<tab>` in `addon_config.mk` is a comment again ([#8617](https://github.com/openframeworks/openFrameworks/pull/8617))
+- makefiles: hidden-directory filter no longer drops paths containing `./` or `../` on Linux ([#6703](https://github.com/openframeworks/openFrameworks/issues/6703))
 
 ### cmake
 - CMake build for the core and apps on macOS, iOS, tvOS, Emscripten, Linux and Windows (Visual Studio and MSYS2). `projectGenerator -t cmake`, or copy `scripts/templates/cmake/CMakeLists.txt`. CMake 3.22 or newer, 3.28 for iOS / tvOS. Android keeps the build in `project/android` ([#8586](https://github.com/openframeworks/openFrameworks/pull/8586))

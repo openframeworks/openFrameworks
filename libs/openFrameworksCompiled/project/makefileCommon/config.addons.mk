@@ -18,7 +18,7 @@ EXCLUDE_PATHS_GREP = grep -v "/tvos-arm64" | \
 					 grep -v "/xros-arm64_x86_64-simulator" | \
 					 grep -v "/watchos-arm64_32_armv7k" | \
 					 grep -v "/watchos-arm64_i386-simulator" | \
-					 grep -v "/\.[^\.]"
+					 grep -v "/\.[^./]"
 
 # parses addons includes, in PARSED_ADDON_INCLUDES receives full PATHS to addons
 define parse_addons_includes
