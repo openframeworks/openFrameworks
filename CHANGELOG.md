@@ -30,6 +30,7 @@ CORE
 - indexed draws take the GL index type from `sizeof(ofIndexType)` ([#8526](https://github.com/openframeworks/openFrameworks/pull/8526))
 
 ### graphics
+- `ofPolyline::getResampledByCount()` returns the requested number of vertices on nonzero-length lines ([#6529](https://github.com/openframeworks/openFrameworks/issues/6529))
 - Cairo renderer, `ofBeginSaveScreenAsPDF` / `SVG` work on Linux again ([#8610](https://github.com/openframeworks/openFrameworks/pull/8610))
 - ofTrueTypeFont inserts a string's mesh at once ([#8432](https://github.com/openframeworks/openFrameworks/pull/8432))
 

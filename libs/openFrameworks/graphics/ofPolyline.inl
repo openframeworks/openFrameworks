@@ -539,12 +539,25 @@ ofPolyline_<T> ofPolyline_<T>::getResampledBySpacing(float spacing) const {
 //----------------------------------------------------------
 template<class T>
 ofPolyline_<T> ofPolyline_<T>::getResampledByCount(int count) const {
-	float perimeter = getPerimeter();
 	if(count < 2) {
 		ofLogWarning("ofPolyline_") << "getResampledByCount(): requested " << count <<" points, using minimum count of 2 ";
 		count = 2;
-    }
-	return ofPolyline_<T>::getResampledBySpacing(perimeter / (count-1));
+	}
+	const float perimeter = getPerimeter();
+	if(perimeter == 0) return *this;
+
+	ofPolyline_ poly;
+	poly.points.reserve(count);
+	// The last interval of a closed line leads back to the first vertex.
+	const int intervals = isClosed() ? count : count - 1;
+	for(int i = 0; i < intervals; ++i) {
+		poly.lineTo(getPointAtLength(perimeter * (static_cast<float>(i) / intervals)));
+	}
+	if(!isClosed()) {
+		poly.lineTo(points.back());
+	}
+	poly.setClosed(isClosed());
+	return poly;
 }
 
 //----------------------------------------------------------

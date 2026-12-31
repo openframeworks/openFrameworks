@@ -353,10 +353,11 @@ public:
 	/// ![polyline resample](graphics/resample.jpg)
 	ofPolyline_ getResampledBySpacing(float spacing) const;
 
-	/// \brief Resamples the line based on the count passed in. The lower the
-	/// count passed in, the more points will be eliminated.
+	/// \brief Samples `count` vertices at equal distances along the line.
 	///
-	/// This doesn't add new points to the line.
+	/// Open lines include both endpoints. Closed lines include the closing
+	/// segment without repeating the first vertex. The minimum count is 2.
+	/// A line with zero length is returned unchanged.
 	ofPolyline_ getResampledByCount(int count) const;
 
 	/// \brief Simplifies the polyline, removing un-necessary vertices.
